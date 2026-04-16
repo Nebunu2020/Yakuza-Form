@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Familia Yakuza — Formular de Recrutare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=IM+Fell+English&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'IM Fell English', Georgia, serif;
+      background: #080705;
+      color: #c9b97a;
+      min-height: 100vh;
+      padding: 2rem 1rem 5rem;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* HEADER */
+    .header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid #2e2208;
+    }
+
+    .mon { font-size: 2.8rem; display: block; margin-bottom: 0.5rem; }
+
+    .title {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #e8d48a;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      font-size: 0.78rem;
+      letter-spacing: 0.3em;
+      color: #6a5020;
+      text-transform: uppercase;
+    }
+
+    /* RULES */
+    .rules {
+      background: #0d0b04;
+      border: 1px solid #2e2208;
+      border-left: 3px solid #7a5c10;
+      padding: 1.3rem 1.6rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .rules-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      color: #7a5c10;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .rule {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 0.55rem;
+      font-size: 0.85rem;
+      color: #9a7e3a;
+      line-height: 1.55;
+    }
+
+    .rule-num {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      color: #5a4010;
+      min-width: 20px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    /* SECTIONS */
+    .section { margin-bottom: 2.2rem; }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.25em;
+      color: #7a5c10;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 0.5px solid #1e1806;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .field { margin-bottom: 1rem; }
+
+    label.lbl {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      color: #6a5020;
+      margin-bottom: 0.4rem;
+      text-transform: uppercase;
+    }
+
+    input[type=text],
+    input[type=number],
+    input[type=email],
+    select,
+    textarea {
+      width: 100%;
+      background: #0a0800;
+      border: 0.5px solid #2e2208;
+      color: #c9b97a;
+      font-family: 'IM Fell English', Georgia, serif;
+      font-size: 0.92rem;
+      padding: 0.65rem 0.85rem;
+      outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+
+    input:focus, select:focus, textarea:focus { border-color: #7a5c10; }
+    input::placeholder, textarea::placeholder { color: #2e2208; }
+    select option { background: #0a0800; color: #c9b97a; }
+    textarea { resize: vertical; min-height: 90px; line-height: 1.65; }
+
+    /* ROLE BUTTONS */
+    .roles { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
+
+    .role-btn {
+      background: #0a0800;
+      border: 0.5px solid #2e2208;
+      color: #6a5020;
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      padding: 0.5rem 1.1rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .role-btn:hover { border-color: #5a4010; color: #9a7e3a; }
+    .role-btn.active { border-color: #7a5c10; background: #160f02; color: #e8d48a; }
+
+    /* OATH */
+    .oath {
+      background: #080600;
+      border: 1px solid #1e1806;
+      border-top: 2px solid #5a4010;
+      padding: 1.3rem 1.6rem;
+      margin-bottom: 2rem;
+      font-size: 0.85rem;
+      color: #6a5020;
+      line-height: 1.75;
+      font-style: italic;
+    }
+
+    .oath strong { color: #c9b97a; font-style: normal; }
+
+    /* CHECKBOXES */
+    .checks { display: flex; flex-direction: column; gap: 0.9rem; }
+
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.9rem;
+      cursor: pointer;
+      font-size: 0.85rem;
+      color: #6a5020;
+      line-height: 1.55;
+    }
+
+    .check-label input[type=checkbox] {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      margin-top: 3px;
+      accent-color: #7a5c10;
+      cursor: pointer;
+    }
+
+    /* SUBMIT */
+    .submit-btn {
+      width: 100%;
+      margin-top: 2.2rem;
+      background: transparent;
+      border: 1px solid #7a5c10;
+      color: #c9b97a;
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      padding: 1rem 2rem;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .submit-btn:hover { background: #160f02; color: #e8d48a; border-color: #c9b97a; }
+    .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* SUCCESS / ERROR */
+    .fs-success, .fs-error { display: none; }
+
+    .success-box {
+      text-align: center;
+      padding: 3rem 2rem;
+      background: #080600;
+      border: 1px solid #2e2208;
+      border-top: 2px solid #7a5c10;
+      margin-top: 2rem;
+    }
+
+    .success-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+
+    .success-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.1rem;
+      color: #e8d48a;
+      margin-bottom: 0.6rem;
+    }
+
+    .success-text { font-size: 0.85rem; color: #6a5020; line-height: 1.7; }
+
+    .error-notice {
+      background: #1a0505;
+      border: 1px solid #5a1010;
+      color: #c97a7a;
+      font-size: 0.82rem;
+      padding: 0.8rem 1rem;
+      margin-top: 1rem;
+      display: none;
+      line-height: 1.5;
+    }
+
+    /* FOOTER */
+    .footer {
+      text-align: center;
+      margin-top: 2.5rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      color: #2e2208;
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 520px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .title { font-size: 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <span class="mon">⛩</span>
+    <div class="title">Familia Yakuza</div>
+    <div class="subtitle">Formular de Recrutare</div>
+    <div class="subtitle" style="margin-top:0.3rem;font-size:0.68rem;">Onoare · Loialitate · Putere</div>
+  </div>
+
+  <div class="rules">
+    <div class="rules-title">Regulament — Reguli esentiale</div>
+    <div class="rule"><span class="rule-num">01</span><span>Respectul este obligatoriu fata de orice membru al familiei, indiferent de rang.</span></div>
+    <div class="rule"><span class="rule-num">02</span><span>Informatiile interne nu se divulga niciunei persoane din afara familiei.</span></div>
+    <div class="rule"><span class="rule-num">03</span><span>Membrii sunt obligati sa se prezinte la activitatile organizate de Oyabun sau Shateigashira.</span></div>
+    <div class="rule"><span class="rule-num">04</span><span>Se interzice actiunea independenta fara acordul unui superior.</span></div>
+    <div class="rule"><span class="rule-num">05</span><span>Tradarea familiei se pedepseste cu excluderea permanenta si fara drept de apel.</span></div>
+  </div>
+
+  <!-- SUCCESS MESSAGE (shown after submit) -->
+  <div class="success-box fs-success" id="successBox">
+    <div class="success-icon">⛩</div>
+    <div class="success-title">Cererea a fost trimisa</div>
+    <div class="success-text">
+      Familia va analiza candidatura ta cu atentie.<br>
+      Asteapta raspunsul pe Discord.<br><br>
+      <em style="font-size:0.75rem;color:#2e2208;">Onoare · Loialitate · Putere</em>
+    </div>
+  </div>
+
+  <div class="error-notice" id="errorBox">
+    A aparut o eroare la trimiterea cererii. Te rugam sa incerci din nou sau sa contactezi un administrator.
+  </div>
+
+  <!-- FORM -->
+  <form
+    action="https://formspree.io/f/mjgjglej"
+    method="POST"
+    id="yakuzaForm"
+  >
+    <!-- Hidden field: redirect Formspree to show our success state -->
+    <input type="hidden" name="_subject" value="[Yakuza] Cerere noua de recrutare" />
+    <input type="hidden" name="_next" value="" id="nextField" />
+
+    <!-- SECTION 1 -->
+    <div class="section">
+      <div class="section-title">Sectiunea 1 — Informatii personale IC</div>
+      <div class="grid-2">
+        <div class="field">
+          <label class="lbl" for="nume_ic">Nume IC (In-Game)</label>
+          <input type="text" id="nume_ic" name="Nume IC" placeholder="ex: Hiroshi Tanaka" required />
+        </div>
+        <div class="field">
+          <label class="lbl" for="varsta">Varsta personajului</label>
+          <input type="number" id="varsta" name="Varsta personaj" min="18" max="80" placeholder="ex: 24" required />
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="nationalitate">Nationalitate / Origine</label>
+        <input type="text" id="nationalitate" name="Nationalitate" placeholder="ex: Japonez, Roman, Italian..." required />
+      </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section">
+      <div class="section-title">Sectiunea 2 — Informatii OOC</div>
+      <div class="grid-2">
+        <div class="field">
+          <label class="lbl" for="discord">Nume Discord</label>
+          <input type="text" id="discord" name="Discord" placeholder="ex: username#0000" required />
+        </div>
+        <div class="field">
+          <label class="lbl" for="ore">Ore petrecute pe server</label>
+          <input type="number" id="ore" name="Ore pe server" min="0" placeholder="ex: 120" required />
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="organizatie">Ai mai fost in alta organizatie?</label>
+        <input type="text" id="organizatie" name="Organizatie anterioara" placeholder="ex: Nu / Da — Mafia Italiana" />
+      </div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="section">
+      <div class="section-title">Sectiunea 3 — Aptitudini si rol dorit</div>
+      <div class="field">
+        <label class="lbl">Ce rol ti se potriveste cel mai bine?</label>
+        <div class="roles" id="roleButtons">
+          <button type="button" class="role-btn" data-role="Combatant">Combatant</button>
+          <button type="button" class="role-btn" data-role="Informator">Informator</button>
+          <button type="button" class="role-btn" data-role="Logistica">Logistica</button>
+          <button type="button" class="role-btn" data-role="Finante">Finante</button>
+          <button type="button" class="role-btn" data-role="Oriunde">Oriunde</button>
+        </div>
+        <input type="hidden" name="Rol dorit" id="rolValue" />
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label class="lbl" for="nivel_rp">Nivel de experienta in RP</label>
+          <select id="nivel_rp" name="Nivel RP" required>
+            <option value="">— Selecteaza —</option>
+            <option>Incepator</option>
+            <option>Intermediar</option>
+            <option>Avansat</option>
+            <option>Veteran</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="lbl" for="disponibilitate">Disponibilitate zilnica</label>
+          <input type="text" id="disponibilitate" name="Disponibilitate zilnica" placeholder="ex: 1-3 ore" required />
+        </div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="situatie_rp">Descrie o situatie de RP in care ai luat o decizie dificila</label>
+        <textarea id="situatie_rp" name="Situatie RP" rows="4" placeholder="Descrie pe scurt o scena RP relevanta..." required></textarea>
+      </div>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="section">
+      <div class="section-title">Sectiunea 4 — Motivatie si juramant</div>
+      <div class="field">
+        <label class="lbl" for="motivatie">De ce vrei sa faci parte din Familia Yakuza?</label>
+        <textarea id="motivatie" name="Motivatie" rows="5" placeholder="Explica motivatia personajului tau (minim 3 randuri)..." required></textarea>
+      </div>
+      <div class="field">
+        <label class="lbl" for="contributie">Ce aduci tu familiei?</label>
+        <textarea id="contributie" name="Contributie" rows="3" placeholder="Loialitate, abilitati, contacte, resurse..." required></textarea>
+      </div>
+    </div>
+
+    <div class="oath">
+      Prin trimiterea acestui formular, <strong>juri pe onoarea ta</strong> ca vei respecta codul familiei, vei urma ordinele superiorilor si vei pune interesul familiei inaintea celui personal. Orice incalcare va fi sanctionata.
+    </div>
+
+    <!-- SECTION 5 -->
+    <div class="section">
+      <div class="section-title">Sectiunea 5 — Acord si confirmare</div>
+      <div class="checks">
+        <label class="check-label">
+          <input type="checkbox" name="Acord 1" value="Acceptat" required />
+          <span>Am citit si inteleg regulamentul familiei si il accept in totalitate.</span>
+        </label>
+        <label class="check-label">
+          <input type="checkbox" name="Acord 2" value="Acceptat" required />
+          <span>Inteleg ca un comportament neadecvat (RDM, PowerGaming, FailRP) duce la excludere imediata.</span>
+        </label>
+        <label class="check-label">
+          <input type="checkbox" name="Acord 3" value="Acceptat" required />
+          <span>Jur loialitate familiei si confirm ca informatiile de mai sus sunt reale (OOC).</span>
+        </label>
+      </div>
+    </div>
+
+    <button type="submit" class="submit-btn" id="submitBtn">⛩ &nbsp; Depune Cererea &nbsp; ⛩</button>
+  </form>
+
+  <div class="footer" style="margin-top:3rem;">
+    Familia Yakuza — Organizatie privata FiveM · Toate informatiile sunt confidentiale
+  </div>
+
+</div>
+
+<script>
+  // Role button toggle
+  document.querySelectorAll('.role-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('rolValue').value = btn.dataset.role;
+    });
+  });
+
+  // AJAX submit — prevents page redirect, shows success inline
+  const form = document.getElementById('yakuzaForm');
+  const submitBtn = document.getElementById('submitBtn');
+  const successBox = document.getElementById('successBox');
+  const errorBox = document.getElementById('errorBox');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Se trimite...';
+    errorBox.style.display = 'none';
+
+    const data = new FormData(form);
+
+    try {
+      const res = await fetch('https://formspree.io/f/mjgjglej', {
+        method: 'POST',
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (res.ok) {
+        form.style.display = 'none';
+        successBox.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        throw new Error('Server error');
+      }
+    } catch {
+      errorBox.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '⛩ &nbsp; Depune Cererea &nbsp; ⛩';
+    }
+  });
+</script>
+</body>
+</html>
